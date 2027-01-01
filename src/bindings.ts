@@ -17,6 +17,8 @@ export type Bindings = {
   // gestores de contraseñas saben guardar y autorrellenar.
   USERNAME?: string;
   WRITE_LIMITER: RateLimit;
+  // la puerta común (repo meowrhino/apps)
+  PUERTA: { canjear(pase: string, host: string): Promise<string | null> };
 };
 
 // Alias para tipar el `app` de Hono y las funciones registerX(app).

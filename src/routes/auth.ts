@@ -24,6 +24,14 @@ export function registerAuthRoutes(app: Hono<AppEnv>) {
     return c.redirect("/");
   });
 
+  // La puerta común (repo meowrhino/apps): se llega con un pase de un solo uso y se sale con la sesión de aquí.
+  app.get("/puerta", async (c) => {
+    const user = await c.env.PUERTA.canjear(c.req.query("t") ?? "", new URL(c.req.url).hostname);
+    if (!user) return c.redirect("/login.html");
+    await setAuthCookie(c, c.env.AUTH_SECRET);
+    return c.redirect("/");
+  });
+
   app.post("/logout", (c) => {
     clearAuthCookie(c);
     return c.redirect("/");
